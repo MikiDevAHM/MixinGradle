@@ -260,15 +260,16 @@ class MixinExtension {
             def compileConfiguration = project.configurations.findByName('compile')
             if (compileConfiguration != null) {
                 compileConfiguration.allDependencies.withType(ProjectDependency) { upstream ->
-                    def mixinExt = upstream.dependencyProject.extensions.findByName("mixin")
+                    def upstreamProject = project.rootProject.findProject(upstream.path)
+                    def mixinExt = upstreamProject?.extensions?.findByName("mixin")
+
                     if (mixinExt) {
                         project.reobf.each { reobfTaskWrapper ->
-                            mixinExt.reobfTasks += new ReobfTask(project, reobfTaskWrapper)
+                            mixinExt.reobfTasks += reobfTaskWrapper
                         }
                     }
                 }
             }
-
 
             this.applyDefault()
         }
