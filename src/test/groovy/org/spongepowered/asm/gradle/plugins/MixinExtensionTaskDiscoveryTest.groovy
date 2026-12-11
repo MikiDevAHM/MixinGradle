@@ -26,7 +26,7 @@ package org.spongepowered.asm.gradle.plugins
 
 import org.gradle.api.Project
 import org.gradle.api.Task
-import org.gradle.api.plugins.JavaPluginConvention
+
 import org.gradle.api.tasks.SourceSet
 import org.gradle.api.tasks.SourceSetContainer
 import org.gradle.testfixtures.ProjectBuilder
@@ -63,7 +63,7 @@ class MixinExtensionTaskDiscoveryTest {
     }
 
     private SourceSetContainer getSourceSets() {
-        return this.project.convention.getPlugin(JavaPluginConvention).sourceSets
+        return this.project.sourceSets
     }
 
     private SourceSet getMain() {
